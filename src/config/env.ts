@@ -12,6 +12,15 @@ const envSchema = z.object({
     .default("false")
     .transform((value) => value === "true"),
   API_KEY: z.string().min(16, "API_KEY must be at least 16 characters."),
+  CORS_ORIGINS: z
+    .string()
+    .default("*")
+    .transform((value) =>
+      value
+        .split(",")
+        .map((origin) => origin.trim())
+        .filter(Boolean),
+    ),
 });
 
 const parsedEnv = envSchema.safeParse(process.env);

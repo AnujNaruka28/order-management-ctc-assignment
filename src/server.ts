@@ -1,5 +1,6 @@
 ﻿import "./config/env";
 import express from "express";
+import cors from "cors";
 import swaggerUi from "swagger-ui-express";
 import openapi from "../openapi.json";
 import { asyncHandler } from "./common/async-handler";
@@ -11,6 +12,19 @@ import { orderRoutes } from "./modules/orders/order.routes";
 import { AppError, ErrorCode } from "./util/app-error";
 
 const app = express();
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      const allowed =
+        !origin ||
+        env.CORS_ORIGINS.includes("*") ||
+        env.CORS_ORIGINS.includes(origin);
+      callback(null, allowed);
+    },
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "x-api-key", "Idempotency-Key"],
+  }),
+);
 app.use(express.json({ limit: "256kb" }));
 app.use("/docs", swaggerUi.serve, swaggerUi.setup(openapi));
 app.get("/openapi.json", (_req, res) => res.json(openapi));

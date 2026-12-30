@@ -78,6 +78,6 @@ Success responses use `{ "data": ... }`; errors use `{ "error": { "code": "...",
 
 ## Deployment
 
-Set `DATABASE_URL`, `API_KEY`, and `PORT` on a Node-capable host. `API_KEY` must be at least 16 characters. If the managed PostgreSQL service requires TLS, set `DATABASE_SSL=true`. Apply both SQL migrations in order before starting the service. `/health` is suitable for a basic health probe.
+Set `DATABASE_URL`, `API_KEY`, and `PORT` on a Node-capable host. `API_KEY` must be at least 16 characters. `CORS_ORIGINS` is a comma-separated origin allowlist and defaults to `*`. If the managed PostgreSQL service requires TLS, set `DATABASE_SSL=true`. Apply both SQL migrations in order before starting the service. `/health` is suitable for a basic health probe.
 
 Swagger UI is available at `/docs`; the raw specification is served at `/openapi.json`. See `openapi.json` for the endpoint contract and `docs/shopify-webhook-design.md` for the reliability design.
